@@ -587,6 +587,16 @@
       mb.appendChild(h('ul', { 'class': 'plain' }, lowMind.map(function (x) { return h('li', null, [h('b', { text: x.it.short }), h('small', { text: x.it.q })]); })));
     }
 
+    mb.appendChild(h('div', { 'class': 'refdata' }, [
+      h('b', { text: '参考データ' }),
+      h('ul', null, [
+        h('li', { text: 'IBJの成婚白書2024では、成婚者は退会者（成婚せず退会）に比べ、お見合い数が男性で約4倍・女性で約2.5倍でした（中央値）。' }),
+        h('li', { text: '同白書では、初婚の成婚者の中央値は、在籍約9か月・交際約4か月でした。' })
+      ]),
+      h('small', null, ['結婚相談所の会員データで、一般の婚活者の傾向ではなく、因果を示すものでもありません。出典と注意は',
+        h('a', { href: '#evidence', text: '「参考データ」' }), 'をご覧ください。'])
+    ]));
+
     /* 立ち位置 */
     var pb = $('#posBody'); pb.textContent = '';
     var lv = LEVELS[r.level];
@@ -642,6 +652,7 @@
     if (weak.length) {
       $('#gapHead').textContent = '点数が低かった視点と、無料相談';
       gb.appendChild(h('p', { 'class': 'read', text: '安定ライン（60点）に届いていない視点です。具体的な対策は、LINE公式アカウントの無料相談でお伝えします。' }));
+      gb.appendChild(h('p', { 'class': 'note', text: '※視点ごとの設問は、婚活支援の現場でよく扱われる論点をもとにした自己チェックです。各視点と成婚の関係を直接示す公的統計は、確認できた範囲ではありません。' }));
       weak.forEach(function (x) {
         var vals = state.a[x.ax.key];
         var lowItems = x.ax.items.filter(function (_, i) { return vals[i] <= 2; });
