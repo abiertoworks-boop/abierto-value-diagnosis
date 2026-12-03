@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>婚活診断｜恋愛力・意識度・立ち位置がわかる｜ABIERTO WORKS</title>
+  <meta name="description" content="30・40代の婚活のための無料診断。所作・話し方・デートの進め方・ファッション・スキンケア・らしさの6つの視点を数値とレーダーチャートで可視化し、婚活への意識度と立ち位置もわかります。">
+  <meta name="theme-color" content="#f2f1ec">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="婚活診断｜恋愛力・意識度・立ち位置がわかる">
+  <meta property="og:description" content="30・40代の婚活のための無料診断。約5分・登録不要。数値が低い項目の対策は、LINEの無料相談で。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="./">
+    <img class="brand__mark" src="images/logo.svg" alt="" width="393" height="259">
+    <span class="brand__name">ABIERTO WORKS</span>
+  </a>
+</header>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">KONKATSU CHECK — 30・40代の婚活診断</p>
+        <h1 class="h-display">婚活、いまの自分は<br>何点？</h1>
+        <p class="hero__sub">数値と立ち位置が、5分でわかる。</p>
+        <p class="lead">所作・話し方・デートの進め方・ファッション・スキンケア・らしさ。<br class="pc">6つの視点をレーダーチャートで見える化し、あなたの強みと、次に整えたいところを整理します。</p>
+        <ul class="facts">
+          <li><b>23</b><span>問</span></li>
+          <li><b>5</b><span>分ほど</span></li>
+          <li><b>0</b><span>円・登録不要</span></li>
+        </ul>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#diagnosis" id="startBtn">診断をはじめる</a>
+          <a class="btn btn--ghost" href="#about">わかることを見る</a>
+        </div>
+        <p class="hero__note">自分で採点する診断です。回答はこの端末の中だけに保存され、自動では送信されません。</p>
+      </div>
+      <figure class="hero__visual">
+        <div class="card-sample">
+          <p class="card-sample__tag">SAMPLE</p>
+          <div class="radar" id="sampleRadar"></div>
+        </div>
+        <figcaption>結果のイメージです（サンプル値）。外側ほど高得点、点線は「安定ライン」です。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== わかること ===== -->
+  <section class="sec sec--light" id="about">
+    <div class="wrap">
+      <p class="eyebrow">What you get — この診断でわかること</p>
+      <h2 class="h-1">点数だけで終わらない。<br>「次に何を整えるか」までわかる。</h2>
+      <ol class="gains">
+        <li>
+          <span class="gains__no">01</span>
+          <h3>恋愛力の数値</h3>
+          <p>6つの視点を100点満点で採点。レーダーチャートで、強みと凹みが一目でわかります。</p>
+        </li>
+        <li>
+          <span class="gains__no">02</span>
+          <h3>婚活への意識度</h3>
+          <p>ゴール設定・条件の整理・行動量など5項目から、いまの婚活への向き合い方を数値化します。</p>
+        </li>
+        <li>
+          <span class="gains__no">03</span>
+          <h3>婚活市場での立ち位置</h3>
+          <p>「意識度」と「恋愛力」の2軸マップと5段階のレベルで、いまの準備度を確認できます。</p>
+        </li>
+        <li>
+          <span class="gains__no">04</span>
+          <h3>あなたの強み・らしさ</h3>
+          <p>得点の高い視点と、あなたが選んだ言葉から、あなたらしさを整理します。</p>
+        </li>
+      </ol>
+      <ul class="axes-chips" aria-label="診断する6つの視点">
+        <li>所作</li><li>話し方</li><li>デートの進め方</li><li>ファッション</li><li>スキンケア</li><li>らしさ・強み</li>
+      </ul>
+      <p class="note">※周りの人の評価は使いません。あなた自身の回答だけで完結します。数値が低かった項目の対策は、LINEの無料相談でお伝えします。</p>
+    </div>
+  </section>
+
+  <!-- ===== 診断（ウィザード） ===== -->
+  <section class="sec" id="diagnosis">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">Diagnosis — 診断</p>
+      <h2 class="h-1" id="dxHead">正解はありません。<br>直感で選んでください。</h2>
+
+      <div class="wiz" id="wiz">
+        <div class="wiz__bar" aria-hidden="true">
+          <div class="wiz__meta"><span id="wizStep">STEP 1 / 9</span><span id="wizName">はじめに</span></div>
+          <div class="wiz__track"><i id="wizFill"></i></div>
+        </div>
+        <p class="sr-only" id="wizLive" aria-live="polite"></p>
+        <form id="wizForm" novalidate>
+          <div id="wizBody"></div>
+          <p class="msg" id="wizMsg" role="alert"></p>
+          <div class="wiz__nav">
+            <button class="btn btn--ghost" type="button" id="btnBack">戻る</button>
+            <button class="btn btn--primary" type="submit" id="btnNext">次へ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 結果 ===== -->
+  <section class="sec sec--light" id="result" hidden tabindex="-1">
+    <div class="wrap">
+      <p class="eyebrow">Result — 診断結果</p>
+      <h2 class="h-1" id="rsHead"></h2>
+      <p class="lead" id="rsLead"></p>
+
+      <!-- 3つの数値 -->
+      <div class="stats" id="stats"></div>
+
+      <!-- 恋愛力レーダー -->
+      <div class="card" id="cardRadar">
+        <div class="card__head">
+          <p class="card__en">LOVE SCORE</p>
+          <h3>恋愛力：6つの視点</h3>
+        </div>
+        <div class="radar radar--lg" id="radarMain"></div>
+        <ul class="radar-key" aria-hidden="true">
+          <li><i class="k-line"></i>あなたの得点（100点満点）</li>
+          <li><i class="k-dash"></i>安定ライン（60点）</li>
+        </ul>
+        <ul class="bars" id="axisBars"></ul>
+      </div>
+
+      <!-- 意識度 -->
+      <div class="card" id="cardMind">
+        <div class="card__head">
+          <p class="card__en">MINDSET</p>
+          <h3>婚活への意識度</h3>
+        </div>
+        <div id="mindBody"></div>
+      </div>
+
+      <!-- 立ち位置 -->
+      <div class="card" id="cardPos">
+        <div class="card__head">
+          <p class="card__en">POSITION</p>
+          <h3>婚活市場での立ち位置（準備度）</h3>
+        </div>
+        <div id="posBody"></div>
+      </div>
+
+      <!-- 強み・らしさ -->
+      <div class="card" id="cardSelf">
+        <div class="card__head">
+          <p class="card__en">YOUR STRENGTHS</p>
+          <h3>あなたの強み・らしさ</h3>
+        </div>
+        <div id="selfBody"></div>
+      </div>
+
+      <!-- 伸びしろ → 無料相談 -->
+      <div class="card card--accent" id="cardGap">
+        <div class="card__head">
+          <p class="card__en">NEXT STEP</p>
+          <h3 id="gapHead">整えたいところ</h3>
+        </div>
+        <div id="gapBody"></div>
+      </div>
+
+      <!-- LINE CTA -->
+      <div class="cta" id="cta">
+        <img class="cta__face" src="images/guide/cheer.png" alt="" width="240" height="240">
+        <div class="cta__body">
+          <p class="cta__k">数値が低くても、大丈夫です</p>
+          <p class="cta__t" id="ctaText">低かった項目の<b>具体的な対策</b>は、LINE公式アカウントの<b>無料相談</b>でお伝えします。</p>
+          <ul class="cta__list">
+            <li>点数の低い項目の対策（所作・話し方・デートの進め方・ファッション・スキンケア）</li>
+            <li>あなたの強み・らしさの活かし方</li>
+          </ul>
+          <div class="cta__btns">
+            <a class="btn btn--line btn--lg" id="lineBtn" href="https://lin.ee/ulkqFsA" target="_blank" rel="noopener">結果をコピーして、LINEで無料相談</a>
+          </div>
+          <p class="cta__hint">ボタンを押すと診断結果のテキストをコピーし、LINEを開きます。<br>トーク画面に貼り付けて送信してください。<b>送信するまで、結果は誰にも届きません。</b></p>
+          <div class="cta__sub">
+            <button class="btn btn--ghost-dark btn--sm" type="button" id="copyBtn">結果のテキストだけコピー</button>
+            <button class="btn btn--ghost-dark btn--sm" type="button" id="printBtn">結果を印刷・PDF保存</button>
+            <button class="btn btn--ghost-dark btn--sm" type="button" id="resetBtn">もう一度診断する</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 点数の出し方・注意 ===== -->
+  <section class="sec" id="method">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">About — この診断について</p>
+      <h2 class="h-2">点数の出し方と、見るときの注意</h2>
+      <details class="fold">
+        <summary>点数の出し方</summary>
+        <div class="fold__in">
+          <p>各質問を5段階（1：あてはまらない〜5：あてはまる）で答えます。</p>
+          <ul class="plain">
+            <li><b>視点ごとの点数</b>：3問の平均を100点満点に換算します（計算式：(平均 − 1) ÷ 4 × 100、四捨五入）。</li>
+            <li><b>恋愛力</b>：6つの視点の点数の平均です。</li>
+            <li><b>意識度</b>：5問の平均を、同じ式で100点満点に換算します。</li>
+            <li><b>総合</b>：恋愛力と意識度の平均です。5つのレベルは総合点で決まります（〜29：Lv.1／30〜49：Lv.2／50〜64：Lv.3／65〜79：Lv.4／80〜：Lv.5）。</li>
+            <li><b>安定ライン60点</b>：この診断で見やすくするために設けた目安です。統計的な基準ではありません。</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold">
+        <summary>見るときの注意（必ずお読みください）</summary>
+        <div class="fold__in">
+          <ul class="plain">
+            <li>この診断は<b>自己採点</b>です。他の受診者や婚活市場全体のデータと比べた順位・偏差値・成婚の確率を示すものではありません。「立ち位置」は、あなた自身の2つの得点の位置を地図にしたものです。</li>
+            <li>自己採点は、実際の印象より高めにも低めにも出ることがあります。数値が気になるときは、LINEの無料相談で一緒に確認できます。</li>
+            <li>医学的・心理学的な判定ではありません。スキンケアの項目も、肌の状態や治療の効果を判断するものではありません。</li>
+            <li>点数は、あなたの価値や人柄の優劣を決めるものではありません。整えられる行動の目安として使ってください。</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>※この診断は、婚活の準備状況を自分で振り返るためのものです。結婚の成立・成果を保証または予測するものではありません。回答はお使いの端末（ブラウザ）の中だけに保存され、外部へ自動で送信されることはありません。LINEへ結果を送るかどうかは、ご自身で決められます。</p>
+    <p class="copy">© ABIERTO WORKS</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

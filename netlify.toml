@@ -1,0 +1,23 @@
+# Netlify 設定。
+# リポジトリのルートをそのまま公開する（ビルド不要の静的サイト）。
+#   既存の診断ページ … /
+#   婚活診断         … /konkatsu/
+[build]
+  publish = "."
+
+# 婚活診断ページのセキュリティヘッダー。
+# 外部に読み込むのは Google Fonts のみ。インラインのスクリプトは使っていない。
+[[headers]]
+  for = "/konkatsu/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+
+# コード・画像の更新がすぐ反映されるよう、毎回再検証させる。
+[[headers]]
+  for = "/konkatsu/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
